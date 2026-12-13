@@ -1,0 +1,26 @@
+{
+    "M1_Fuel": {
+        "module_id": "M1_Fuel",
+        "module_name": "Fuel & Nourish",
+        "daily_score": 50.0,
+        "last_updated": "2026-12-13 21:58:16"
+    },
+    "M2_Sleep": {
+        "module_id": "M2_Sleep",
+        "module_name": "Rest & Reset",
+        "daily_score": 70.0,
+        "last_updated": "2026-12-13 21:58:16"
+    },
+    "M3_Movement": {
+        "module_id": "M3_Movement",
+        "module_name": "Rise & Active",
+        "daily_score": 65.0,
+        "last_updated": "2026-12-13 21:58:16"
+    },
+    "M4_Social": {
+        "module_id": "M4_Social",
+        "module_name": "Bond & Connect",
+        "daily_score": 72.0,
+        "last_updated": "2026-12-13 21:58:16"
+    }
+}
