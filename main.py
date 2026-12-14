@@ -62,7 +62,7 @@ class VitalDashboardApp:
                 self.__modules[choice].display_ui()
             elif choice == "0":
                 self.sync_all_json()
-                print(" All module states saved to vital_data.json. Goodbye!")
+                print(" All module states saved to vital_data.json. Exiting Youth Vital Dashboard. Stay Vital!")
                 break
             else:
                 print(" Invalid selection. Please choose 0-4.")

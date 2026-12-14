@@ -90,7 +90,17 @@ class SocialModule(WellnessModule):
             elif choice == "3":
                 print(" >> " + self.get_recommendation())
             elif choice == "4":
-                act = input(" Enter [A]dd or [R]emove friend contact: ").strip().upper()
+                print("\n Current Friends List:")
+                if not self.__friends_list:
+                    print("   (No friends saved yet)")
+                else:
+                    for idx, f in enumerate(self.__friends_list, start=1):
+                        print(f"   [{idx}] {f['name']} \t Target: every {f['target_days']}d \t Last contact: {f['days_since']}d ago")
+
+                act = input("\n Enter [A]dd, [R]emove, or [C]ancel: ").strip().upper()
+                if act == "C":
+                    print(" >> Cancelled.")
+                    continue
                 try:
                     if act == "A":
                         fn = input(" Friend name: ").strip()
@@ -102,6 +112,8 @@ class SocialModule(WellnessModule):
                         fn = input(" Friend name to remove: ").strip()
                         self.remove_friend_contact(fn)
                         print(f" >> Removed {fn}.")
+                    else:
+                        print(" [Error] Invalid action. Enter A, R, or C.")
                 except ValueError as e:
                     print(f" [Error] {e}")
             elif choice == "0":

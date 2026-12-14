@@ -107,7 +107,10 @@ class SleepModule(WellnessModule):
                     continue
                 for idx, s in enumerate(self.__sleep_logs):
                     print(f"   [{idx}] {s['hours']} hrs | Quality: {s['quality']}/5")
-                act = input(" Enter [M]odify or [D]elete: ").strip().upper()
+                act = input(" Enter [M]odify or [D]elete:or [C]ancel: ").strip().upper()
+                if act == "C":
+                    print(" >> Cancelled.")
+                    continue
                 try:
                     idx = int(input(" Enter record index: ").strip())
                     if act == "M":

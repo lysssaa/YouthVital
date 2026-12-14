@@ -12,7 +12,7 @@ class FuelModule(WellnessModule):
         self._daily_score = self.__nourishment_score
 
     def log_entry(self, tier: str, item_name: str, water_ml: int = 0):
-        valid_tiers = ["Whole Foods", "Balanced", "Ultra-Processed", "Sugar/Energy Drink"]
+        valid_tiers = ["Whole Foods", "Balanced", "Ultra-Processed", "Sugar Drink"]
         if tier not in valid_tiers:
             raise ValueError(f"Invalid tier selected. Choose from: {valid_tiers}")
         if water_ml < 0:
@@ -21,7 +21,7 @@ class FuelModule(WellnessModule):
         entry = {"tier": tier, "item": item_name, "water_ml": water_ml}
         self.__meal_logs.append(entry)
         self.__water_intake_ml += water_ml
-        if tier == "Sugar/Energy Drink":
+        if tier == "Sugar Drink":
             self.__sugar_intake_count += 1
 
         self.calculate_score()
@@ -37,7 +37,7 @@ class FuelModule(WellnessModule):
             raise IndexError("Meal log entry not found.")
         self.__meal_logs[index]["tier"] = new_tier
         self.__meal_logs[index]["item"] = new_item
-        self.__sugar_intake_count = sum(1 for m in self.__meal_logs if m["tier"] == "Sugar/Energy Drink")
+        self.__sugar_intake_count = sum(1 for m in self.__meal_logs if m["tier"] == "Sugar Drink")
         self.calculate_score()
         self.save_to_json(extra_data={"nourishment_score": self.__nourishment_score})
 
@@ -45,7 +45,7 @@ class FuelModule(WellnessModule):
         if index < 0 or index >= len(self.__meal_logs):
             raise IndexError("Meal log entry not found.")
         self.__meal_logs.pop(index)
-        self.__sugar_intake_count = sum(1 for m in self.__meal_logs if m["tier"] == "Sugar/Energy Drink")
+        self.__sugar_intake_count = sum(1 for m in self.__meal_logs if m["tier"] == "Sugar Drink")
         self.calculate_score()
         self.save_to_json(extra_data={"nourishment_score": self.__nourishment_score})
 
@@ -84,7 +84,7 @@ class FuelModule(WellnessModule):
             print(f" Nourishment Score: {self._daily_score:.1f}/100 | Water: {self.__water_intake_ml} ml")
             print("-" * 50)
             print(" [1] Log Meal & Water Intake")
-            print(" [2] Easy-Healthy Meal Recommender (By Prep Time)")
+            print(" [2] Easy-Healthy Meal Recommender")
             print(" [3] Check Energy Crash Prediction")
             print(" [4] Modify / Delete Meal Log")
             print(" [0] Return to Main Dashboard")

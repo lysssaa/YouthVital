@@ -1,6 +1,5 @@
-"""
-Superclass: WellnessModule
-"""
+#Superclass: WellnessModule
+
 from abc import ABC, abstractmethod
 from datetime import datetime
 import json
