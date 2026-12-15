@@ -71,7 +71,7 @@ class VitalDashboardApp:
 if __name__ == "__main__":
     UserLogin = {
         "member1": ("M1_ID", "Member 1"),
-        "member2": ("M2_ID", "Member 2"),
+        "intan": ("108092", "Intan Nazurah"),
         "ellyssa": ("109721", "Ellyssa Annte Lim"),
         "member4": ("M4_ID", "Member 4"),
     }
