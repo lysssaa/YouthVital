@@ -1,22 +1,40 @@
-#Module 3: Rise & Active (MovementModule)
+# Module 3: Rise & Active (MovementModule)
 from wellness_base import WellnessModule
 
 
 class MovementModule(WellnessModule):
-    def __init__(self):
+    def __init__(
+        self,
+        active_minutes: int = 20,
+        sedentary_minutes: int = 45,
+        step_count: int = 3500,
+        vitality_points: int = 50,
+    ):
         super().__init__("M3_Movement", "Rise & Active")
-        self.__active_minutes = 20
-        self.__sedentary_minutes = 45
-        self.__step_count = 3500
-        self.__vitality_points = 50
-        self.__activity_logs = []
-        self._daily_score = 65.0
+        self.__active_minutes: int = active_minutes
+        self.__sedentary_minutes: int = sedentary_minutes
+        self.__step_count: int = step_count
+        self.__vitality_points: int = vitality_points
+        self.__activity_logs: list[dict] = []
+        self._daily_score: float = self.calculate_score()
+
+    @property
+    def active_minutes(self) -> int:
+        return self.__active_minutes
+
+    @property
+    def sedentary_minutes(self) -> int:
+        return self.__sedentary_minutes
+
+    @property
+    def step_count(self) -> int:
+        return self.__step_count
 
     @property
     def vitality_points(self) -> int:
         return self.__vitality_points
 
-    def log_entry(self, minutes: int, steps: int = 0, break_completed: bool = False):
+    def log_entry(self, minutes: int, steps: int = 0, break_completed: bool = False) -> int:
         if minutes < 0 or steps < 0:
             raise ValueError("Active minutes and steps cannot be negative.")
 
@@ -26,44 +44,68 @@ class MovementModule(WellnessModule):
         self.__vitality_points += earned
         if break_completed:
             self.__sedentary_minutes = 0
+        else:
+            self.__sedentary_minutes = max(0, self.__sedentary_minutes - minutes)
 
         self.__activity_logs.append({
             "minutes": minutes,
             "steps": steps,
-            "break": break_completed,
-            "points": earned
+            "break_completed": break_completed,
+            "points": earned,
         })
 
         self.calculate_score()
         self.save_to_json(extra_data={
             "active_minutes": self.__active_minutes,
+            "sedentary_minutes": self.__sedentary_minutes,
             "step_count": self.__step_count,
-            "vitality_points": self.__vitality_points
+            "vitality_points": self.__vitality_points,
         })
         return earned
 
-    def modify_entry(self, index: int, new_minutes: int):
+    def modify_entry(self, index: int, new_minutes: int, new_steps: int | None = None):
         if index < 0 or index >= len(self.__activity_logs):
             raise IndexError("Activity log not found.")
-        if new_minutes < 0:
-            raise ValueError("Minutes cannot be negative.")
-        diff = new_minutes - self.__activity_logs[index]["minutes"]
-        self.__activity_logs[index]["minutes"] = new_minutes
-        self.__active_minutes = max(0, self.__active_minutes + diff)
+        if new_minutes < 0 or (new_steps is not None and new_steps < 0):
+            raise ValueError("Minutes and steps cannot be negative.")
+
+        old_entry = self.__activity_logs[index]
+        min_diff = new_minutes - old_entry["minutes"]
+        old_entry["minutes"] = new_minutes
+        self.__active_minutes = max(0, self.__active_minutes + min_diff)
+
+        if new_steps is not None:
+            step_diff = new_steps - old_entry["steps"]
+            old_entry["steps"] = new_steps
+            self.__step_count = max(0, self.__step_count + step_diff)
+
         self.calculate_score()
-        self.save_to_json(extra_data={"active_minutes": self.__active_minutes})
+        self.save_to_json(extra_data={
+            "active_minutes": self.__active_minutes,
+            "sedentary_minutes": self.__sedentary_minutes,
+            "step_count": self.__step_count,
+            "vitality_points": self.__vitality_points,
+        })
 
     def delete_entry(self, index: int):
         if index < 0 or index >= len(self.__activity_logs):
             raise IndexError("Activity log not found.")
+
         removed = self.__activity_logs.pop(index)
         self.__active_minutes = max(0, self.__active_minutes - removed["minutes"])
+        self.__step_count = max(0, self.__step_count - removed["steps"])
         self.calculate_score()
+        self.save_to_json(extra_data={
+            "active_minutes": self.__active_minutes,
+            "sedentary_minutes": self.__sedentary_minutes,
+            "step_count": self.__step_count,
+            "vitality_points": self.__vitality_points,
+        })
 
     def calculate_score(self) -> float:
         min_score = min(60.0, (self.__active_minutes / 30.0) * 60.0)
         step_score = min(40.0, (self.__step_count / 8000.0) * 40.0)
-        self._daily_score = min(100.0, min_score + step_score)
+        self._daily_score = round(min(100.0, min_score + step_score), 2)
         return self._daily_score
 
     def generate_sedentary_break(self) -> str:
@@ -87,7 +129,7 @@ class MovementModule(WellnessModule):
             print("\n" + "=" * 50)
             print("      MODULE 3: RISE & ACTIVE (MOVEMENT)")
             print("=" * 50)
-            print(f" Movement Score: {self._daily_score:.1f}/100 /t| Vitality Pts: {self.__vitality_points}")
+            print(f" Movement Score: {self._daily_score:.1f}/100 | Vitality Pts: {self.__vitality_points}")
             print(f" Cross-Module Status: Sleep={s_val:.0f} | Food={f_val:.0f}")
             print("-" * 50)
             print(" [1] Log Daily Active Minutes & Steps")
@@ -116,12 +158,26 @@ class MovementModule(WellnessModule):
                     continue
                 for idx, a in enumerate(self.__activity_logs, start=1):
                     print(f"   [{idx}] {a['minutes']} mins | {a['steps']} steps")
+
+                raw_idx = input(" Enter log number or [C]ancel: ").strip()
+                if raw_idx.upper() == "C":
+                    print(" >> Cancelled.")
+                    continue
+
+                try:
+                    idx = int(raw_idx) - 1
+                    if idx < 0 or idx >= len(self.__activity_logs):
+                        raise IndexError("Activity log not found.")
+                except (ValueError, IndexError) as e:
+                    print(f" [Error] {e}")
+                    continue
+
                 act = input(" Enter [M]odify, [D]elete, or [C]ancel: ").strip().upper()
                 if act == "C":
                     print(" >> Cancelled.")
                     continue
+
                 try:
-                    idx = int(input(" Enter log number: ").strip()) - 1
                     if act == "M":
                         nm = int(input(" New active minutes: ").strip())
                         self.modify_entry(idx, nm)

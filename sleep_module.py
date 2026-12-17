@@ -18,6 +18,8 @@ class SleepModule(WellnessModule):
             raise ValueError("Hours slept must be between 0 and 24.")
         if quality < 1 or quality > 5:
             raise ValueError("Sleep quality must be between 1 and 5.")
+        if screen_free_mins < 0:
+            raise ValueError("Screen-free minutes cannot be negative.")
 
         self.__actual_sleep_hrs = sleep_hrs
         self.__sleep_quality = quality
@@ -43,6 +45,8 @@ class SleepModule(WellnessModule):
             raise IndexError("Sleep log not found.")
         if new_hrs < 0 or new_hrs > 24:
             raise ValueError("Hours slept must be between 0 and 24.")
+        if new_quality < 1 or new_quality > 5:
+            raise ValueError("Sleep quality must be between 1 and 5.")
         self.__sleep_logs[index]["hours"] = new_hrs
         self.__sleep_logs[index]["quality"] = new_quality
         self.__actual_sleep_hrs = new_hrs
