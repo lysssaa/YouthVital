@@ -219,6 +219,10 @@ class SocialView(ttk.Frame):
         ).pack(side="left")
 
     def _get_friends(self) -> list[dict]:
+        if hasattr(self.social, "friends_contacts"):
+            return self.social.friends_contacts
+        if hasattr(self.social, "_SocialModule__friends_contacts"):
+            return getattr(self.social, "_SocialModule__friends_contacts", [])
         return getattr(self.social, "_SocialModule__friends_list", [])
 
     def _refresh_friends(self):
@@ -260,13 +264,16 @@ class SocialView(ttk.Frame):
         self._refresh_friends()
 
     def _log_mood(self):
+        selected_mood = self.mood_var.get().strip() or "Normal"
+        note = self.note_var.get().strip() or "Check-in"
         try:
-            self.social.log_entry(self.mood_var.get(), self.note_var.get().strip() or "Check-in")
+            self.social.log_entry(selected_mood, note)
         except ValueError as err:
             self.feedback_var.set(str(err))
             return
+
         self.note_var.set("")
-        self.feedback_var.set("Mood check-in saved and synced.")
+        self.feedback_var.set(f"Mood '{selected_mood}' checked in and saved.")
         self._refresh()
 
     def _check_overdue(self):

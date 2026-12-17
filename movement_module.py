@@ -5,26 +5,26 @@ from wellness_base import WellnessModule
 class MovementModule(WellnessModule):
     def __init__(
         self,
-        active_minutes: int = 20,
-        sedentary_minutes: int = 45,
+        active_mins: int = 20,
+        sedentary_mins: int = 45,
         step_count: int = 3500,
-        vitality_points: int = 50,
+        vitality_pts: int = 50,
     ):
         super().__init__("M3_Movement", "Rise & Active")
-        self.__active_minutes: int = active_minutes
-        self.__sedentary_minutes: int = sedentary_minutes
+        self.__active_mins: int = active_mins
+        self.__sedentary_mins: int = sedentary_mins
         self.__step_count: int = step_count
-        self.__vitality_points: int = vitality_points
+        self.__vitality_pts: int = vitality_pts
         self.__activity_logs: list[dict] = []
         self._daily_score: float = self.calculate_score()
 
     @property
     def active_minutes(self) -> int:
-        return self.__active_minutes
+        return self.__active_mins
 
     @property
     def sedentary_minutes(self) -> int:
-        return self.__sedentary_minutes
+        return self.__sedentary_mins
 
     @property
     def step_count(self) -> int:
@@ -32,20 +32,20 @@ class MovementModule(WellnessModule):
 
     @property
     def vitality_points(self) -> int:
-        return self.__vitality_points
+        return self.__vitality_pts
 
     def log_entry(self, minutes: int, steps: int = 0, break_completed: bool = False) -> int:
         if minutes < 0 or steps < 0:
             raise ValueError("Active minutes and steps cannot be negative.")
 
-        self.__active_minutes += minutes
+        self.__active_mins += minutes
         self.__step_count += steps
         earned = (minutes // 2) + (10 if break_completed else 0)
-        self.__vitality_points += earned
+        self.__vitality_pts += earned
         if break_completed:
-            self.__sedentary_minutes = 0
+            self.__sedentary_mins = 0
         else:
-            self.__sedentary_minutes = max(0, self.__sedentary_minutes - minutes)
+            self.__sedentary_mins = max(0, self.__sedentary_mins - minutes)
 
         self.__activity_logs.append({
             "minutes": minutes,
@@ -56,10 +56,10 @@ class MovementModule(WellnessModule):
 
         self.calculate_score()
         self.save_to_json(extra_data={
-            "active_minutes": self.__active_minutes,
-            "sedentary_minutes": self.__sedentary_minutes,
+            "active_mins": self.__active_mins,
+            "sedentary_mins": self.__sedentary_mins,
             "step_count": self.__step_count,
-            "vitality_points": self.__vitality_points,
+            "vitality_pts": self.__vitality_pts,
         })
         return earned
 
@@ -72,7 +72,7 @@ class MovementModule(WellnessModule):
         old_entry = self.__activity_logs[index]
         min_diff = new_minutes - old_entry["minutes"]
         old_entry["minutes"] = new_minutes
-        self.__active_minutes = max(0, self.__active_minutes + min_diff)
+        self.__active_mins = max(0, self.__active_mins + min_diff)
 
         if new_steps is not None:
             step_diff = new_steps - old_entry["steps"]
@@ -81,10 +81,10 @@ class MovementModule(WellnessModule):
 
         self.calculate_score()
         self.save_to_json(extra_data={
-            "active_minutes": self.__active_minutes,
-            "sedentary_minutes": self.__sedentary_minutes,
+            "active_mins": self.__active_mins,
+            "sedentary_mins": self.__sedentary_mins,
             "step_count": self.__step_count,
-            "vitality_points": self.__vitality_points,
+            "vitality_pts": self.__vitality_pts,
         })
 
     def delete_entry(self, index: int):
@@ -92,18 +92,18 @@ class MovementModule(WellnessModule):
             raise IndexError("Activity log not found.")
 
         removed = self.__activity_logs.pop(index)
-        self.__active_minutes = max(0, self.__active_minutes - removed["minutes"])
+        self.__active_mins = max(0, self.__active_mins - removed["minutes"])
         self.__step_count = max(0, self.__step_count - removed["steps"])
         self.calculate_score()
         self.save_to_json(extra_data={
-            "active_minutes": self.__active_minutes,
-            "sedentary_minutes": self.__sedentary_minutes,
+            "active_mins": self.__active_mins,
+            "sedentary_mins": self.__sedentary_mins,
             "step_count": self.__step_count,
-            "vitality_points": self.__vitality_points,
+            "vitality_pts": self.__vitality_pts,
         })
 
     def calculate_score(self) -> float:
-        min_score = min(60.0, (self.__active_minutes / 30.0) * 60.0)
+        min_score = min(60.0, (self.__active_mins / 30.0) * 60.0)
         step_score = min(40.0, (self.__step_count / 8000.0) * 40.0)
         self._daily_score = round(min(100.0, min_score + step_score), 2)
         return self._daily_score

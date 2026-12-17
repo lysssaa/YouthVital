@@ -5,8 +5,8 @@ from wellness_base import WellnessModule
 class SleepModule(WellnessModule):
     def __init__(self):
         super().__init__("M2_Sleep", "Rest & Reset")
-        self.__target_bedtime = "23:00"
-        self.__screen_buffer_mins = 45
+        self.__target_bed = "23:00"
+        self.__screen_buf = 45
         self.__actual_sleep_hrs = 7.0
         self.__sleep_quality = 3
         self.__cumulative_sleep_debt = 1.0
@@ -23,7 +23,7 @@ class SleepModule(WellnessModule):
 
         self.__actual_sleep_hrs = sleep_hrs
         self.__sleep_quality = quality
-        self.__screen_buffer_mins = screen_free_mins
+        self.__screen_buf = screen_free_mins
         debt = max(0.0, 8.0 - sleep_hrs)
         self.__cumulative_sleep_debt = round(self.__cumulative_sleep_debt + debt, 2)
         self.__sleep_logs.append({
@@ -63,19 +63,19 @@ class SleepModule(WellnessModule):
     def calculate_score(self) -> float:
         dur_score = min(60.0, (self.__actual_sleep_hrs / 8.0) * 60.0)
         qual_score = (self.__sleep_quality / 5.0) * 25.0
-        curfew_bonus = 15.0 if self.__screen_buffer_mins >= 30 else 5.0
+        curfew_bonus = 15.0 if self.__screen_buf >= 30 else 5.0
         self._daily_score = min(100.0, dur_score + qual_score + curfew_bonus)
         return self._daily_score
 
     def get_recommendation(self, offline_activity: bool = True) -> str:
         if offline_activity:
             return "Wind-Down Coach (5-min Offline): Try 4-7-8 breathing exercises and light journaling before bed."
-        return f"Target Bedtime: {self.__target_bedtime}. Avoid blue light at least 30 mins prior."
+        return f"Target Bedtime: {self.__target_bed}. Avoid blue light at least 30 mins prior."
 
     def check_curfew_compliance(self) -> str:
-        if self.__screen_buffer_mins >= 30:
-            return f"Compliant ({self.__screen_buffer_mins}m screen-free buffer before bed)."
-        return f"Non-Compliant ({self.__screen_buffer_mins}m buffer). Risk of revenge bedtime procrastination!"
+        if self.__screen_buf >= 30:
+            return f"Compliant ({self.__screen_buf}m screen-free buffer before bed)."
+        return f"Non-Compliant ({self.__screen_buf}m buffer). Risk of revenge bedtime procrastination!"
 
     def display_ui(self):
         while True:
