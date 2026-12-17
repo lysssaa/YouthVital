@@ -9,24 +9,38 @@
         "module_id": "M2_Sleep",
         "module_name": "Rest & Reset",
         "daily_score": 70.0,
+<<<<<<< HEAD
         "last_updated": "2026-12-18 01:19:13"
+=======
+        "last_updated": "2026-12-18 00:37:25"
+>>>>>>> 16fe178695020d624ad2356a6868c2403cd4dfbb
     },
     "M3_Movement": {
         "module_id": "M3_Movement",
         "module_name": "Rise & Active",
         "daily_score": 57.5,
+<<<<<<< HEAD
         "last_updated": "2026-12-18 01:19:13"
+=======
+        "last_updated": "2026-12-18 00:37:25"
+>>>>>>> 16fe178695020d624ad2356a6868c2403cd4dfbb
     },
     "M4_Social": {
         "module_id": "M4_Social",
         "module_name": "Bond & Connect",
+<<<<<<< HEAD
         "daily_score": 100.0,
         "last_updated": "2026-12-18 01:19:13"
+=======
+        "daily_score": 72.0,
+        "last_updated": "2026-12-18 00:37:25"
+>>>>>>> 16fe178695020d624ad2356a6868c2403cd4dfbb
     },
     "fuel": {
         "module_id": "fuel",
         "module_name": "Fuel & Nourish",
         "daily_score": 100.0,
+<<<<<<< HEAD
         "last_updated": "2026-12-18 01:19:13",
         "date": "2026-12-18",
         "nourishment_score": 100.0,
@@ -40,6 +54,22 @@
         ],
         "water_by_date": {
             "2026-12-18": 100
+=======
+        "last_updated": "2026-12-18 00:54:12",
+        "date": "2026-12-18",
+        "nourishment_score": 100.0,
+        "water_intake_ml": 10,
+        "sugar_count": 0,
+        "meals": [
+            {
+                "food_name": "melon",
+                "category": "Whole Foods",
+                "eaten_at": "2026-12-18T00:53:00"
+            }
+        ],
+        "water_by_date": {
+            "2026-12-18": 10
+>>>>>>> 16fe178695020d624ad2356a6868c2403cd4dfbb
         }
     }
 }
