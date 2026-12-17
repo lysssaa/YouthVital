@@ -1,75 +1,40 @@
 {
-    "M1_Fuel": {
-        "module_id": "M1_Fuel",
+    "fuel": {
+        "module_id": "fuel",
         "module_name": "Fuel & Nourish",
-        "daily_score": 50.0,
-        "last_updated": "2026-12-17 21:46:08"
+        "daily_score": 100.0,
+        "last_updated": "2026-12-18 01:25:50",
+        "date": "2026-12-18",
+        "nourishment_score": 100.0,
+        "water_intake_ml": 200,
+        "sugar_count": 0,
+        "meals": [
+            {
+                "food_name": "nuggets",
+                "category": "Whole Foods",
+                "eaten_at": "2026-12-18T01:24:00"
+            }
+        ],
+        "water_by_date": {
+            "2026-12-18": 200
+        }
     },
     "M2_Sleep": {
         "module_id": "M2_Sleep",
         "module_name": "Rest & Reset",
-        "daily_score": 70.0,
-<<<<<<< HEAD
-        "last_updated": "2026-12-18 01:19:13"
-=======
-        "last_updated": "2026-12-18 00:37:25"
->>>>>>> 16fe178695020d624ad2356a6868c2403cd4dfbb
+        "daily_score": 67.5,
+        "last_updated": "2026-12-18 01:25:50"
     },
     "M3_Movement": {
         "module_id": "M3_Movement",
         "module_name": "Rise & Active",
         "daily_score": 57.5,
-<<<<<<< HEAD
-        "last_updated": "2026-12-18 01:19:13"
-=======
-        "last_updated": "2026-12-18 00:37:25"
->>>>>>> 16fe178695020d624ad2356a6868c2403cd4dfbb
+        "last_updated": "2026-12-18 01:25:50"
     },
     "M4_Social": {
         "module_id": "M4_Social",
         "module_name": "Bond & Connect",
-<<<<<<< HEAD
-        "daily_score": 100.0,
-        "last_updated": "2026-12-18 01:19:13"
-=======
         "daily_score": 72.0,
-        "last_updated": "2026-12-18 00:37:25"
->>>>>>> 16fe178695020d624ad2356a6868c2403cd4dfbb
-    },
-    "fuel": {
-        "module_id": "fuel",
-        "module_name": "Fuel & Nourish",
-        "daily_score": 100.0,
-<<<<<<< HEAD
-        "last_updated": "2026-12-18 01:19:13",
-        "date": "2026-12-18",
-        "nourishment_score": 100.0,
-        "water_intake_ml": 100,
-        "meals": [
-            {
-                "food_name": "Cake",
-                "category": "Whole Foods",
-                "eaten_at": "2026-12-18T01:10:00"
-            }
-        ],
-        "water_by_date": {
-            "2026-12-18": 100
-=======
-        "last_updated": "2026-12-18 00:54:12",
-        "date": "2026-12-18",
-        "nourishment_score": 100.0,
-        "water_intake_ml": 10,
-        "sugar_count": 0,
-        "meals": [
-            {
-                "food_name": "melon",
-                "category": "Whole Foods",
-                "eaten_at": "2026-12-18T00:53:00"
-            }
-        ],
-        "water_by_date": {
-            "2026-12-18": 10
->>>>>>> 16fe178695020d624ad2356a6868c2403cd4dfbb
-        }
+        "last_updated": "2026-12-18 01:25:50"
     }
 }
