@@ -9,26 +9,26 @@
         "module_id": "M2_Sleep",
         "module_name": "Rest & Reset",
         "daily_score": 70.0,
-        "last_updated": "2026-12-17 23:24:58"
+        "last_updated": "2026-12-18 00:03:33"
     },
     "M3_Movement": {
         "module_id": "M3_Movement",
         "module_name": "Rise & Active",
         "daily_score": 57.5,
-        "last_updated": "2026-12-17 23:24:58"
+        "last_updated": "2026-12-18 00:03:33"
     },
     "M4_Social": {
         "module_id": "M4_Social",
         "module_name": "Bond & Connect",
         "daily_score": 72.0,
-        "last_updated": "2026-12-17 23:24:58"
+        "last_updated": "2026-12-18 00:03:33"
     },
     "fuel": {
         "module_id": "fuel",
         "module_name": "Fuel & Nourish",
         "daily_score": 0.0,
-        "last_updated": "2026-12-17 23:24:58",
-        "date": "2026-12-17",
+        "last_updated": "2026-12-18 00:03:33",
+        "date": "2026-12-18",
         "nourishment_score": 0.0,
         "water_intake_ml": 0,
         "meals": [],
