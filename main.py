@@ -160,12 +160,6 @@ class VitalDashboardApp:
             command=self._log_out,
             style="YV.Secondary.TButton",
         ).pack(side="right", padx=(0, 8))
-        ttk.Button(
-            footer,
-            text="Refresh & Sync JSON",
-            command=self.refresh_dashboard,
-            style="YV.Primary.TButton",
-        ).pack(side="right", padx=(0, 8))
 
     def _open_module(self, opener, module):
         win = opener(module, parent=self.root)

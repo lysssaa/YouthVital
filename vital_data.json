@@ -2,17 +2,22 @@
     "fuel": {
         "module_id": "fuel",
         "module_name": "Fuel & Nourish",
-        "daily_score": 100.0,
-        "last_updated": "2026-12-18 01:25:50",
+        "daily_score": 50.0,
+        "last_updated": "2026-12-18 10:36:05",
         "date": "2026-12-18",
-        "nourishment_score": 100.0,
+        "nourishment_score": 50.0,
         "water_intake_ml": 200,
-        "sugar_count": 0,
+        "sugar_count": 1,
         "meals": [
             {
                 "food_name": "nuggets",
                 "category": "Whole Foods",
                 "eaten_at": "2026-12-18T01:24:00"
+            },
+            {
+                "food_name": "we",
+                "category": "Sugary Foods / Refined Carbs",
+                "eaten_at": "2026-12-18T02:44:00"
             }
         ],
         "water_by_date": {
@@ -22,19 +27,19 @@
     "M2_Sleep": {
         "module_id": "M2_Sleep",
         "module_name": "Rest & Reset",
-        "daily_score": 67.5,
-        "last_updated": "2026-12-18 01:25:50"
+        "daily_score": 70.0,
+        "last_updated": "2026-12-18 10:36:05"
     },
     "M3_Movement": {
         "module_id": "M3_Movement",
         "module_name": "Rise & Active",
         "daily_score": 57.5,
-        "last_updated": "2026-12-18 01:25:50"
+        "last_updated": "2026-12-18 10:36:06"
     },
     "M4_Social": {
         "module_id": "M4_Social",
         "module_name": "Bond & Connect",
         "daily_score": 72.0,
-        "last_updated": "2026-12-18 01:25:50"
+        "last_updated": "2026-12-18 10:36:06"
     }
 }
